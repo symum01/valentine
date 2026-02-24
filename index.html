@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For TT 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 50px;
+    line-height: 1.4;
+}
+
+.btn-container {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+}
+
+button {
+    position: absolute;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#yesBtn {
+    background: #00c853;
+    left: 15%;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+#noBtn {
+    background: #d50000;
+    right: 15%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.signature {
+    position: absolute;
+    bottom: 15px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    animation: float 6s linear infinite;
+    color: rgba(255,255,255,0.8);
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>TT 💖<br>Will you be my Valentine?</h1>
+
+<div class="btn-container">
+    <button id="yesBtn">Yes 🥰</button>
+    <button id="noBtn">No 😝</button>
+</div>
+
+<div class="signature">Made with ❤️ by Symum</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+    const container = document.querySelector(".btn-container");
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+    noBtn.style.right = "auto";
+}
+
+noBtn.addEventListener("touchstart", moveNoButton);
+noBtn.addEventListener("mouseover", moveNoButton);
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px;">
+            <h1 style="font-size:28px;font-weight:800;">Good choice TT 😘💖</h1>
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+                 style="width:220px;margin-top:20px;border-radius:20px;">
+            <p style="margin-top:20px;font-size:20px;font-weight:600;">
+            You just made Symum the happiest person alive ❤️
+            </p>
+        </div>
+    `;
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
